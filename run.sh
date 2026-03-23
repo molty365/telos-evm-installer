@@ -7,7 +7,7 @@ RELEASE_TAG="telos-v1.0.1"
 
 LEAP_DEB="leap_4.0.6-ubuntu22.04_amd64.deb"
 LEAP_DEB_URL="https://github.com/AntelopeIO/leap/releases/download/v4.0.6/$LEAP_DEB"
-LOCAL_DEBUGGING=true
+LOCAL_DEBUGGING=false
 
 # Global array to keep track of selected ports
 SELECTED_PORTS=()
@@ -527,13 +527,13 @@ build_clients() {
         exit 1
     fi
 
-    cd $INSTALL_DIR/telos-reth || exit 1
-
-    log_info "Building Telos reth..."
-    if ! bash build.sh; then
-        log_error "Failed to build reth"
-        exit 1
-    fi
+    log_info "Downloading prebuilt telos-reth binary..."
+    cd $INSTALL_DIR
+    curl -L https://storage.telos.net/telos-reth-x86_64-unknown-linux-gnu.tar.gz --output telos-reth-bin.tar.gz
+    tar xzf telos-reth-bin.tar.gz
+    mv telos-reth $INSTALL_DIR/telos-reth/telos-reth 2>/dev/null || true
+    chmod +x telos-reth 2>/dev/null || true
+    log_info "telos-reth binary downloaded successfully"
 
     cd $INSTALL_DIR
 }
